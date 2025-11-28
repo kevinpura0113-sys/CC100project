@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jungle Word Builder</title>
+  <link rel="stylesheet" href="/dashboard.css" />
+</head>
+
+<body>
+  <!-- Jungle Loading Screen -->
+  <div id="loadingScreen">🌴 Loading 🌴</div>
+
+  <!-- Side Menu -->
+  <div id="sideMenu" class="hidden">
+    <ul>
+      <li onclick="restartGame()">🔁 Restart</li>
+      <li onclick="giveHint()">💡 Hint</li>
+      <li onclick="toggleMode()">🖼️ Switch Mode</li>
+      <li onclick="SaveProgress()">💾 Save Progress</li>
+    </ul>
+  </div>
+
+  <!-- Main Game Container -->
+  <div class="dashboard-container">
+    <h1 class="title">🌿 Word Builder 🌿</h1>
+
+    <!-- Setup -->
+    <div id="setup">
+      <input type="text" id="playerName" placeholder="Your Name..." />
+      <button class="btn vine-btn" onclick="startGame()">🐒 Start Game</button>
+    </div>
+
+    <!-- Game -->
+    <div id="game" style="display:none;">
+      <div id="levelDisplay"></div>
+      <div id="letterWheel"></div>
+
+      <input type="text" id="guessInput" placeholder="Type a word..." />
+
+      <div class="btn-row">
+        <button class="btn vine-btn" onclick="submitGuess()">✅ Submit</button>
+        <button class="btn vine-btn" onclick="shuffleLetters()">🔄 Shuffle</button>
+        <button class="btn vine-btn" onclick="restartGame()">🔁 Restart</button>
+        <button class="btn vine-btn" onclick="giveHint()">💡 Hint</button>
+       <button class="btn vine-btn" onclick="toggleNightMode()">🌙 Night Mode</button>
+      </div>
+
+      <div id="gridDisplay"></div>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup hidden">
+    <div class="popup-content">
+      <span id="popupMessage"></span>
+      <button class="btn vine-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="correctSound" src="/correct-6033.mp3"></audio>
+  <audio id="wrongSound" src="/buzzer-or-wrong-answer-20582.mp3"></audio>
+  <audio id="bgMusic" src="/music-for-game-fun-kid-game-163649.mp3" loop></audio>
+
+  <script src="/sd.js"></script>
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("hidden");
+    }
+  </script>
+</body>
+</html>
